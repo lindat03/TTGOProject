@@ -1,0 +1,98 @@
+# Campus Surveillance Feed — Generative Art on ESP32 TTGO T-Display
+
+A generative art installation simulating a security camera feed that displays randomized student ID check-ins in real time. The piece explores themes of **surveillance, identity, and campus infrastructure** by mimicking the aesthetic of institutional monitoring systems.
+
+![Installation preview](./imgs/preview.jpg)
+
+---
+
+## Concept
+
+The display mimics a security camera terminal. Each "scan event" generates a randomized student ID, timestamp, and access log entry. This is supposed to call attention to campus infrastructure and the politics of surveillance. Were we meant to live this way? Why are we living this way?
+
+---
+
+## Hardware Requirements
+
+- **ESP32 TTGO T-Display** (ST7789 1.14" TFT screen)
+- LiPo battery (for untethered installation)
+- USB-C cable (for flashing)
+
+---
+
+## Software Setup
+
+### 1. Install VS Code
+Download from [code.visualstudio.com](https://code.visualstudio.com/).
+
+### 2. Install the USB Serial Driver
+
+| OS | Instructions |
+|----|-------------|
+| **macOS** | `brew install --cask wch-ch34x-usb-serial-driver` or download from [WCHSoftGroup/ch34xser_macos](https://github.com/WCHSoftGroup/ch34xser_macos) |
+| **Windows** | Install the CH340 driver from [wch-ic.com](http://www.wch-ic.com/downloads/CH341SER_EXE.html) |
+
+**Restart your machine after installing the driver.**
+
+### 3. Install the PlatformIO Extension
+
+In VS Code, install the [PlatformIO IDE extension](https://platformio.org/install/ide?install=vscode).
+
+### 4. Create a New PlatformIO Project
+
+- Open PlatformIO and create a new project
+- Set the board to **TTGO T1**
+- Use the **Arduino** framework
+
+### 5. Install the TFT_eSPI Library
+
+From the terminal **inside VS Code**, run:
+
+```bash
+pio pkg search "tft espi"
+pio pkg install -l bodmer/TFT_eSPI
+```
+
+Alternatively, install it via the PlatformIO Libraries tab in the sidebar.
+
+---
+
+## Building & Uploading
+
+Once your code is ready:
+
+**Via the PlatformIO sidebar:** Click **Build**, then **Upload**.
+
+**Via terminal:**
+
+```bash
+# Build
+pio run
+
+# Upload to device
+pio run -t upload
+```
+
+---
+
+## Project Structure
+
+```
+.
+├── src/
+│   └── main.cpp        # Main generative art sketch
+├── platformio.ini      # Board and library config
+└── README.md
+```
+
+---
+
+## Configuration (`platformio.ini`)
+
+```ini
+[env:ttgo-t1]
+platform = espressif32
+board = ttgo-t1
+framework = arduino
+lib_deps = bodmer/TFT_eSPI
+```
