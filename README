@@ -23,35 +23,31 @@ The display mimics a security camera terminal. Each "scan event" generates a ran
 ## Software Setup
 
 ### 1. Install VS Code
-Download from [code.visualstudio.com](https://code.visualstudio.com/).
 
 ### 2. Install the USB Serial Driver
 
-| OS | Instructions |
-|----|-------------|
-| **macOS** | `brew install --cask wch-ch34x-usb-serial-driver` or download from [WCHSoftGroup/ch34xser_macos](https://github.com/WCHSoftGroup/ch34xser_macos) |
-| **Windows** | Install the CH340 driver from [wch-ic.com](http://www.wch-ic.com/downloads/CH341SER_EXE.html) |
+**macOS** `brew install --cask wch-ch34x-usb-serial-driver` or download from https://github.com/WCHSoftGroup/ch34xser_macos
 
 **Restart your machine after installing the driver.**
 
 ### 3. Install the PlatformIO Extension
 
-In VS Code, install the [PlatformIO IDE extension](https://platformio.org/install/ide?install=vscode).
+In VS Code, install the PlatformIO IDE extension: https://platformio.org/install/ide?install=vscode
 
 ### 4. Create a New PlatformIO Project
 
 - Open PlatformIO and create a new project
-- Set the board to **TTGO T1**
-- Use the **Arduino** framework
+- Set the board to TTGO T1
+- Use the Arduino framework
 
 ### 5. Install the TFT_eSPI Library
 
-From the terminal **inside VS Code**, run:
+From the terminal inside VS Code, run:
 
-```bash
+
 pio pkg search "tft espi"
 pio pkg install -l bodmer/TFT_eSPI
-```
+
 
 Alternatively, install it via the PlatformIO Libraries tab in the sidebar.
 
@@ -61,38 +57,10 @@ Alternatively, install it via the PlatformIO Libraries tab in the sidebar.
 
 Once your code is ready:
 
-**Via the PlatformIO sidebar:** Click **Build**, then **Upload**.
+Via the PlatformIO sidebar: Click Build, then Upload.
 
-**Via terminal:**
+Via terminal:
 
-```bash
-# Build
+
 pio run
-
-# Upload to device
 pio run -t upload
-```
-
----
-
-## Project Structure
-
-```
-.
-├── src/
-│   └── main.cpp        # Main generative art sketch
-├── platformio.ini      # Board and library config
-└── README.md
-```
-
----
-
-## Configuration (`platformio.ini`)
-
-```ini
-[env:ttgo-t1]
-platform = espressif32
-board = ttgo-t1
-framework = arduino
-lib_deps = bodmer/TFT_eSPI
-```
